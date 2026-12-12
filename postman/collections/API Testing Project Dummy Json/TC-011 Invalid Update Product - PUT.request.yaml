@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/products/-1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"QA Updated Price","price":149}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status Code Is 404\", function(){\r
+
+      \    pm.expect(pm.response.code).to.eql(404);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response Body should throw a message that product with -1 Id does not exist\", function(){\r
+
+      \    pm.expect(response.message).to.eql(\"Product with id '-1' not found\");\r
+
+      })"
+    language: text/javascript
+order: 11000

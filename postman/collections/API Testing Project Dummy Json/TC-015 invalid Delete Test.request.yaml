@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/products/-1"
+method: DELETE
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 404\", function () {\r
+
+      \    pm.response.to.have.status(404);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response Body should contain 'Product not found'\", function () {\r
+
+      \    pm.expect(response.message).to.eql( \"Product with id '-1' not found\");\r
+
+      });\r
+
+      \r\n"
+    language: text/javascript
+order: 15000

@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: '{"username":"invalid","password":"invalid"}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 400\", function () {\r
+
+      \    pm.expect(pm.response.code).to.eql(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response message is 'Invalid credentials'\", function () {\r
+
+      \    pm.expect(response.message).to.eql(\"Invalid credentials\");\r
+
+      });"
+    language: text/javascript
+order: 19000

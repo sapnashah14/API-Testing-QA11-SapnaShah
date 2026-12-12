@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/refresh"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"refreshToken\":\"\" ,\r
+
+    \    \"expiresInMins\": 60\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ctt}}"
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response status code is 401\", function(){\r
+
+      \    pm.response.to.have.status(401);\r
+
+      })\r
+
+      \r
+
+      pm.test(\"Response message is 'Refresh token required'\", function () {\r
+
+      \    pm.expect(response.message).to.eql(\"Refresh token required\");\r
+
+      })"
+    language: text/javascript
+order: 25000

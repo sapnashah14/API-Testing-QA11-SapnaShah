@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: '{"username":"","password":""}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 400\", function () {\r
+
+      \    pm.expect(pm.response.code).to.eql(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response message is 'Username and password required'\", function () {\r
+
+      \    pm.expect(response.message).to.eql(\"Username and password required\");\r
+
+      });"
+    language: text/javascript
+order: 18000

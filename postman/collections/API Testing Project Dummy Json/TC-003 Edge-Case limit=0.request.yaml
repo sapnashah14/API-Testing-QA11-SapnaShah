@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/products?limit=0"
+method: GET
+queryParams:
+  limit: "0"
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      // Edge Case: Limit zero\r
+
+      pm.test(\"Status code should be 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Products array should be empty\", function () {\r
+
+      \    pm.expect(response.products).to.be.an(\"array\").that.is.empty;\r
+
+      });"
+    language: text/javascript
+order: 2000

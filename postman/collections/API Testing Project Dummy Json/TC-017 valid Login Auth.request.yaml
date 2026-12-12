@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: '{"username":"emilys","password":"emilyspass"}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.expect(pm.response.code).to.eql(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response contains accessToken\", function () {\r
+
+      \    pm.expect(response.accessToken).to.not.be.undefined;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response contains refreshToken\", function () {\r
+
+      \    pm.expect(response.refreshToken).to.not.be.undefined;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response contains valid details of user\", function(){\r
+
+      \    pm.expect(response.id).to.be.equal(1);\r
+
+      \    pm.expect(response.username).to.be.equal(\"emilys\");\r
+
+      \    pm.expect(response.email).to.be.equal(\"emily.johnson@x.dummyjson.com\");\r
+
+      });"
+    language: text/javascript
+order: 17000

@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/product/invalid"
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      //Validation Of Status Code\r
+
+      pm.test(\"Status code is 404\", function () {\r
+
+      \    pm.expect(pm.response.code).to.eql(404);\r
+
+      });\r
+
+      \r
+
+      //Validation Of Response Body Message\r
+
+      pm.test(\"Response should indicate that Product with id not found\",
+      function () {\r
+
+      \    pm.expect(response.message).to.exist;\r
+
+      });"
+    language: text/javascript
+order: 3000

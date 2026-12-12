@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_g}}"
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 401\", function () {\r
+
+      \    pm.response.to.have.status(401);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response should contain an authentication error message\", function () {\r
+
+      \    pm.expect(response.message).to.eql(\"Invalid/Expired Token!\");\r
+
+      });"
+    language: text/javascript
+order: 21000

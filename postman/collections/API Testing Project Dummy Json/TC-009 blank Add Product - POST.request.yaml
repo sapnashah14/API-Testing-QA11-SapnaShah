@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/products/add"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"","price":""}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status Code Is 400\", function(){\r
+
+      \    pm.expect(pm.response.code).to.eql(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"API should reject blank product details\", function(){\r
+
+      \    pm.expect(response.id).to.not.exist;\r
+
+      })\r
+
+      \r\n"
+    language: text/javascript
+order: 8000

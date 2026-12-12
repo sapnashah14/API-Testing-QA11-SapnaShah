@@ -1,0 +1,36 @@
+$kind: http-request
+name: TC-004 Valid 1 product
+url: "{{baseUrl}}/products/1"
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      //Validating Status Code\r
+
+      pm.test(\"Status Code is 200\", function(){\r
+
+      \    pm.response.to.have.status(200);\r
+
+      }),\r
+
+      \r
+
+      //Validating Response Body\r
+
+      pm.test(\"Response Body should have correct Id and other details\",
+      function(){\r
+
+      \    pm.expect(response.id).to.eql(1);\r
+
+      \    pm.expect(response.title).to.eql(\"Essence Mascara Lash
+      Princess\");\r
+
+      })"
+    language: text/javascript
+order: 4000

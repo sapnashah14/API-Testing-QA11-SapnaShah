@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0vzg}}"
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body contains user information\", function () {\r
+
+      \    pm.expect(response.id).to.eql(1);\r
+
+      \    pm.expect(response.firstName).to.eql(\"Emily\");\r
+
+      \    pm.expect(response.lastName).to.eql(\"Johnson\");\r
+
+      \    pm.expect(response.username).to.eql(\"emilys\");\r
+
+      });\r\n"
+    language: text/javascript
+order: 20000

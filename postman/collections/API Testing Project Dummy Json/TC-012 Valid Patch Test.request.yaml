@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/products/1"
+method: PATCH
+body:
+  type: json
+  content: '{"title":"QA Patched Product"} '
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body should have updated title of the product\", function () {\r
+
+      \    pm.expect(response.title).to.eql(\"QA Patched Product\");\r
+
+      });"
+    language: text/javascript
+order: 12000

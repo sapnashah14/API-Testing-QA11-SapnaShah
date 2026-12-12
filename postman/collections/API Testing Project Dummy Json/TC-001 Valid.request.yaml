@@ -1,0 +1,43 @@
+$kind: http-request
+url: "{{baseUrl}}/products"
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      //Validation Of Status Code\r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.expect(pm.response.code).to.eql(200);\r
+
+      });\r
+
+      \r
+
+      //Validation Of Response Body\r
+
+      pm.test(\"Response body should have products array\", function () {\r
+
+      \    pm.expect(response.products).to.be.an(\"array\");\r
+
+      });\r
+
+      \r
+
+      //Validation That the Array Contains all the products\r
+
+      pm.test(\"Response Body should have 30 Products\", function(){\r
+
+      \    pm.expect(response.products.length).to.eql(30);\r
+
+      })"
+    language: text/javascript
+settings:
+  disabledSystemHeaders: []
+order: 1000

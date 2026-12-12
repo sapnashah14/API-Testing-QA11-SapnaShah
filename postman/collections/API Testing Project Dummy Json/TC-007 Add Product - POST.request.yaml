@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{baseUrl}}/products/add"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"QA Practice Product","price":99}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status Code Is 201\", function(){\r
+
+      \    pm.expect(pm.response.code).to.eql(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response Data should contain Correct ID, Title and Price of the product\", function(){\r
+
+      \    pm.expect(response.id).to.eql(195);\r
+
+      \    pm.expect(response.title).to.eql(\"QA Practice Product\");\r
+
+      \    pm.expect(response.price).to.eql(99);\r
+
+      })"
+    language: text/javascript
+order: 7000

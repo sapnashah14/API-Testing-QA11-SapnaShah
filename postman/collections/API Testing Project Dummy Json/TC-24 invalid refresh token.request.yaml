@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/refresh"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"refreshToken\": \"{{json_web_token_c9t}}\",\r
+
+    \    \"expiresInMins\": 60\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ctt}}"
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response status code is 403\", function(){\r
+
+      \    pm.response.to.have.status(403);\r
+
+      })\r
+
+      \r
+
+      pm.test(\"Response message is 'Invalid refresh token'\", function () {\r
+
+      \    pm.expect(response.message).to.eql(\"Invalid refresh token\");\r
+
+      })"
+    language: text/javascript
+order: 24000

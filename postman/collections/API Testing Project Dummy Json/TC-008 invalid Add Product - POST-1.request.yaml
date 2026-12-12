@@ -1,0 +1,34 @@
+$kind: http-request
+name: TC-008 invalid Add Product - POST
+url: "{{baseUrl}}/products/add"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"QA Practice Product","price":"Invalid"}'
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status Code Is 400\", function(){\r
+
+      \    pm.expect(pm.response.code).to.eql(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response Data should contain Correct ID, Title and Price of the product\", function(){\r
+
+      \    pm.expect(response.id).to.eql(195);\r
+
+      \    pm.expect(response.title).to.eql(\"QA Practice Product\");\r
+
+      \   pm.expect(response.price).to.not.eql(\"Invalid\");\r
+
+      })\r\n"
+    language: text/javascript
+order: 9000

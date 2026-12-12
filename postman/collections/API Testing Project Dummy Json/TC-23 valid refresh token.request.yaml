@@ -1,0 +1,45 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/refresh"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"refreshToken\": \"{{json_web_token_1c9t}}\",\r
+
+    \    \"expiresInMins\": 60\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ctt}}"
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response status code is 200\", function(){\r
+
+      \    pm.response.to.have.status(200);\r
+
+      })\r
+
+      \r
+
+      pm.test(\"Access Token is present\", function () {\r
+
+      \    pm.expect(response.accessToken).to.not.be.undefined;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Refresh Token is present\", function () {\r
+
+      \    pm.expect(response.refreshToken).to.not.be.undefined;\r
+
+      });"
+    language: text/javascript
+order: 23000

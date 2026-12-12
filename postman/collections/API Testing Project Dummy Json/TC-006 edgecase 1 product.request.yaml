@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/products/0"
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      //Validating Status Code\r
+
+      pm.test(\"Status Code is 404\", function(){\r
+
+      \    pm.response.to.have.status(404);\r
+
+      });\r
+
+      \r
+
+      //Validating Response Body\r
+
+      pm.test(\"Response Body should throw message that product with id '0' not found\", function () {\r
+
+      \    pm.expect(response.message).to.eql(\"Product with id '0' not found\");\r
+
+      })"
+    language: text/javascript
+order: 5980

@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{baseUrl}}/products/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title":"QA Updated Product","price":149} '
+scripts:
+  - type: afterResponse
+    code: "let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status Code Is 200\", function(){\r
+
+      \    pm.expect(pm.response.code).to.eql(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response Data should contain Updated Correct ID, Title and Price of the product\", function(){\r
+
+      \    pm.expect(response.id).to.eql(1);\r
+
+      \    pm.expect(response.title).to.eql(\"QA Updated Product\");\r
+
+      \    pm.expect(response.price).to.eql(149);\r
+
+      })"
+    language: text/javascript
+order: 10000
